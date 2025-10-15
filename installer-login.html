@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="no" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Coatify — Installer Login</title>
+  <meta name="description" content="Logg inn som installatør for å få tilgang til dashbordet ditt." />
+  <meta name="theme-color" content="#006666" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#003f3f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --brand:#006666; --brand-700:#0a5a5a; --ok:#16a34a; --ink:#0f172a; --ink-600:#475569; --line:#e5e7eb;
+      --ring:0 0 0 3px rgba(0,102,102,.15);
+      --logo-h: 64px;
+      --ic-from:#007378; --ic-to:#005e62; --ic-text:#eefdfd; --ic-sub:#c9efef; --ic-chip-bg:rgba(255,255,255,.12); --ic-chip-brd:rgba(255,255,255,.28);
+      --card-side-w: 132px; --chips-min-h: 48px; --avatar-size: 56px; --card-min-h: 220px;
+      --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom);
+    }
+    *{ box-sizing:border-box } html,body{ height:100% } html{-webkit-text-size-adjust:100%}
+    body{ background:#fff; color:var(--ink); -webkit-tap-highlight-color: transparent; }
+    .skip{ position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden }
+    .skip:focus{ left:1rem; top:1rem; width:auto; height:auto; background:#fff; color:#111827; padding:.5rem .75rem; border-radius:.5rem; box-shadow:0 8px 24px rgba(2,6,23,.15); z-index:50 }
+    .icon{width:20px;height:20px}
+    .chip{border:1px solid rgba(15,23,42,.12);background:rgba(2,6,23,.02)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;border-radius:.75rem;line-height:1;min-height:44px;min-width:44px}
+    .btn:focus-visible{ outline:none; box-shadow:var(--ring) }
+    .btn-primary{background:var(--brand);color:#fff;padding:.8rem 1.05rem}
+    .btn-primary:hover{ background:var(--brand-700) }
+    .btn-outline{border:1px solid #e2e8f0;color:#0f172a;padding:.75rem 1rem;background:#fff}
+    .btn-outline:hover{ background:#f8fafc }
+    
+    /* Login specific styles */
+    .login-container {
+      max-width: 480px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .login-card {
+      background: #fff;
+      border-radius: 1.25rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      padding: 2.5rem 2rem;
+      margin-top: 1.5rem;
+    }
+    .login-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .login-subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+    .form-field {
+      margin-bottom: 1.5rem;
+    }
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #374151;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      font-size: 16px;
+    }
+    .form-field input:focus {
+      outline: none;
+      box-shadow: var(--ring);
+      border-color: #93c5c5;
+    }
+    .phone-input-container {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .country-code {
+      flex: 0 0 80px;
+    }
+    .phone-number {
+      flex: 1;
+    }
+    .code-inputs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: space-between;
+    }
+    .code-inputs input {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .resend-container {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .resend-link {
+      color: var(--brand);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .resend-link:hover {
+      text-decoration: underline;
+    }
+    .resend-link.disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .login-footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 0.875rem;
+    }
+    .login-footer a {
+      color: var(--brand);
+      font-weight: 700;
+    }
+    
+    /* Header styles */
+    .header-nav a {
+      color: #1e293b;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+    .header-nav a:hover {
+      color: #006666;
+    }
+    
+    /* Mobile-specific styles */
+    @media (max-width: 768px){
+      .login-card {
+        padding: 2rem 1.5rem;
+      }
+      .login-title {
+        font-size: 1.5rem;
+      }
+      .phone-input-container {
+        flex-direction: column;
+      }
+      .country-code {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <a href="#main" class="skip">Hopp til innhold</a>
+  
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="flex items-center gap-2" aria-label="Coatify forside">
+          <img src="./Img/coatify-logo.svg" alt="Coatify" class="w-auto object-contain" style="height:48px" fetchpriority="high" decoding="async">
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm header-nav" aria-label="Hovedmeny">
+        <a href="index.html" class="hover:text-slate-900 min-h-[44px] inline-flex items-center">Hjem</a>
+        <a href="index.html#installers" class="hover:text-slate-900 min-h-[44px] inline-flex items-center">Installatører</a>
+        <a href="index.html#faq" class="hover:text-slate-900 min-h-[44px] inline-flex items-center">FAQ</a>
+        <a href="coating-register.html" class="hover:text-slate-900 min-h-[44px] inline-flex items-center text-emerald-700">Søk opp coating</a>
+      </nav>
+
+      <!-- Right side: Language selector and mobile menu -->
+      <div class="flex items-center gap-4">
+        <!-- Language (desktop) -->
+        <details class="relative hidden md:block" id="desktopLangSelector">
+          <summary class="list-none p-2 rounded-full border border-slate-200 min-h-[44px] min-w-[44px] grid place-items-center hover:bg-slate-50 cursor-pointer" aria-label="Bytt språk" role="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
+              <path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </summary>
+          <ul class="absolute right-0 mt-2 w-48 bg-white border border-slate-200 shadow-lg rounded-xl py-2 z-50">
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="no">Norsk</button></li>
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="sv">Svenska</button></li>
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="da">Dansk</button></li>
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="en">English</button></li>
+          </ul>
+        </details>
+
+        <!-- Language (mobile) -->
+        <details class="relative md:hidden" id="mobileLangSelector">
+          <summary class="list-none p-2 rounded-full border border-slate-200 min-h-[44px] min-w-[44px] grid place-items-center" aria-label="Bytt språk" role="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
+              <path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </summary>
+          <ul class="absolute right-0 mt-2 w-44 bg-white border border-slate-200 shadow-lg rounded-xl py-2 z-50">
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="no">Norsk</button></li>
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="sv">Svenska</button></li>
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="da">Dansk</button></li>
+            <li><button class="w-full text-left px-4 py-2 hover:bg-slate-50" data-lang="en">English</button></li>
+          </ul>
+        </details>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-200 min-h-[44px] min-w-[44px]" aria-controls="mobileNav" aria-expanded="false" aria-label="Åpne meny">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-slate-200" role="region" aria-label="Mobilmeny">
+      <nav class="px-4 py-3 grid gap-1.5 text-slate-700 header-nav">
+        <a href="index.html" class="p-3 rounded-xl hover:bg-slate-100">Hjem</a>
+        <a href="index.html#installers" class="p-3 rounded-xl hover:bg-slate-100">Installatører</a>
+        <a href="index.html#faq" class="p-3 rounded-xl hover:bg-slate-100">FAQ</a>
+        <a href="coating-register.html" class="p-3 rounded-xl hover:bg-slate-100 text-emerald-700">Søk opp coating</a>
+        <div class="pt-2">
+          <label class="sr-only" for="langSelectMobile">Språk</label>
+          <select id="langSelectMobile" class="w-full p-2 border border-slate-300 rounded-lg">
+            <option value="no">Norsk</option>
+            <option value="sv">Svenska</option>
+            <option value="da">Dansk</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="login-container">
+      <h1 class="login-title">Logg inn som installatør</h1>
+      <p class="login-subtitle">Skriv inn telefonnummeret ditt for å logge inn med SMS</p>
+      
+      <div class="login-card">
+        <!-- Phone number input step -->
+        <div id="phoneStep">
+          <div class="form-field">
+            <label for="phone">Telefonnummer</label>
+            <div class="phone-input-container">
+              <div class="country-code">
+                <select id="countryCode" class="w-full p-3 border border-slate-300 rounded-lg">
+                  <option value="+47">+47 (NO)</option>
+                  <option value="+46">+46 (SE)</option>
+                  <option value="+45">+45 (DK)</option>
+                </select>
+              </div>
+              <div class="phone-number">
+                <input type="tel" id="phone" placeholder="123 45 678" required>
+              </div>
+            </div>
+          </div>
+          
+          <button id="sendCodeBtn" class="btn btn-primary w-full">
+            Send verifikasjonskode
+          </button>
+        </div>
+        
+        <!-- Verification code input step (hidden initially) -->
+        <div id="codeStep" class="hidden">
+          <div class="form-field">
+            <label for="verificationCode">Verifikasjonskode</label>
+            <div class="code-inputs">
+              <input type="text" id="code1" maxlength="1" pattern="[0-9]" required>
+              <input type="text" id="code2" maxlength="1" pattern="[0-9]" required>
+              <input type="text" id="code3" maxlength="1" pattern="[0-9]" required>
+              <input type="text" id="code4" maxlength="1" pattern="[0-9]" required>
+              <input type="text" id="code5" maxlength="1" pattern="[0-9]" required>
+              <input type="text" id="code6" maxlength="1" pattern="[0-9]" required>
+            </div>
+          </div>
+          
+          <div class="resend-container">
+            <span id="countdownText">Send kode på nytt om <span id="countdown">60</span> sekunder</span>
+            <a id="resendLink" class="resend-link disabled hidden">Send kode på nytt</a>
+          </div>
+          
+          <button id="verifyCodeBtn" class="btn btn-primary w-full mt-4">
+            Bekreft og logg inn
+          </button>
+        </div>
+        
+        <div class="login-footer">
+          Problemer med innlogging? <a href="mailto:support@coatify.no">Kontakt support</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Mobile menu functionality
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+    
+    // Language selector functionality
+    const langButtons = document.querySelectorAll('[data-lang]');
+    const langSelectMobile = document.getElementById('langSelectMobile');
+    
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        // Close the dropdown
+        const details = btn.closest('details');
+        if (details) details.removeAttribute('open');
+        
+        // Update mobile select if exists
+        if (langSelectMobile) {
+          langSelectMobile.value = lang;
+        }
+        
+        // In a real implementation, you would update the page content
+        console.log('Language changed to:', lang);
+      });
+    });
+    
+    if (langSelectMobile) {
+      langSelectMobile.addEventListener('change', () => {
+        const lang = langSelectMobile.value;
+        console.log('Language changed to:', lang);
+      });
+    }
+    
+    // Login functionality
+    const phoneStep = document.getElementById('phoneStep');
+    const codeStep = document.getElementById('codeStep');
+    const sendCodeBtn = document.getElementById('sendCodeBtn');
+    const verifyCodeBtn = document.getElementById('verifyCodeBtn');
+    const resendLink = document.getElementById('resendLink');
+    const countdownText = document.getElementById('countdownText');
+    const countdownElement = document.getElementById('countdown');
+    const codeInputs = [
+      document.getElementById('code1'),
+      document.getElementById('code2'),
+      document.getElementById('code3'),
+      document.getElementById('code4'),
+      document.getElementById('code5'),
+      document.getElementById('code6')
+    ];
+    
+    let countdown;
+    let countdownValue = 60;
+    
+    // Function to start countdown for resend
+    function startCountdown() {
+      countdownValue = 60;
+      countdownElement.textContent = countdownValue;
+      countdownText.classList.remove('hidden');
+      resendLink.classList.add('hidden');
+      resendLink.classList.add('disabled');
+      
+      countdown = setInterval(() => {
+        countdownValue--;
+        countdownElement.textContent = countdownValue;
+        
+        if (countdownValue <= 0) {
+          clearInterval(countdown);
+          countdownText.classList.add('hidden');
+          resendLink.classList.remove('hidden');
+          resendLink.classList.remove('disabled');
+        }
+      }, 1000);
+    }
+    
+    // Function to handle code input navigation
+    function handleCodeInput(e, index) {
+      // Only allow numbers
+      if (!/^\d$/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab') {
+        e.preventDefault();
+        return;
+      }
+      
+      // Move to next input on number input
+      if (/^\d$/.test(e.key) && index < codeInputs.length - 1) {
+        setTimeout(() => {
+          codeInputs[index + 1].focus();
+        }, 10);
+      }
+      
+      // Move to previous input on backspace if current is empty
+      if (e.key === 'Backspace' && !e.target.value && index > 0) {
+        setTimeout(() => {
+          codeInputs[index - 1].focus();
+        }, 10);
+      }
+    }
+    
+    // Function to paste code from clipboard
+    function handlePaste(e) {
+      e.preventDefault();
+      const pasteData = e.clipboardData.getData('text');
+      
+      if (/^\d{6}$/.test(pasteData)) {
+        const digits = pasteData.split('');
+        digits.forEach((digit, index) => {
+          if (index < codeInputs.length) {
+            codeInputs[index].value = digit;
+          }
+        });
+        // Focus the last input
+        codeInputs[codeInputs.length - 1].focus();
+      }
+    }
+    
+    // Add event listeners to code inputs
+    codeInputs.forEach((input, index) => {
+      input.addEventListener('keydown', (e) => handleCodeInput(e, index));
+      input.addEventListener('paste', handlePaste);
+    });
+    
+    // Send code button click handler
+    sendCodeBtn.addEventListener('click', () => {
+      const phoneInput = document.getElementById('phone');
+      const countryCode = document.getElementById('countryCode').value;
+      const phoneNumber = phoneInput.value.trim();
+      
+      // Basic validation
+      if (!phoneNumber) {
+        alert('Vennligst skriv inn telefonnummeret ditt');
+        phoneInput.focus();
+        return;
+      }
+      
+      // In a real implementation, you would send this to your backend
+      console.log('Sending code to:', countryCode + phoneNumber);
+      
+      // Show code step and hide phone step
+      phoneStep.classList.add('hidden');
+      codeStep.classList.remove('hidden');
+      
+      // Focus first code input
+      codeInputs[0].focus();
+      
+      // Start countdown for resend
+      startCountdown();
+    });
+    
+    // Verify code button click handler
+    verifyCodeBtn.addEventListener('click', () => {
+      // Collect the code from all inputs
+      const code = codeInputs.map(input => input.value).join('');
+      
+      // Validate code
+      if (code.length !== 6) {
+        alert('Vennligst skriv inn alle 6 sifrene i koden');
+        return;
+      }
+      
+      // In a real implementation, you would verify this code with your backend
+      console.log('Verifying code:', code);
+      
+      // Simulate successful verification
+      // Redirect to installer dashboard
+      window.location.href = 'installer-dashboard.html';
+    });
+    
+    // Resend link click handler
+    resendLink.addEventListener('click', () => {
+      if (resendLink.classList.contains('disabled')) return;
+      
+      const phoneInput = document.getElementById('phone');
+      const countryCode = document.getElementById('countryCode').value;
+      const phoneNumber = phoneInput.value.trim();
+      
+      // In a real implementation, you would resend the code
+      console.log('Resending code to:', countryCode + phoneNumber);
+      
+      // Clear existing inputs
+      codeInputs.forEach(input => input.value = '');
+      
+      // Focus first input
+      codeInputs[0].focus();
+      
+      // Restart countdown
+      startCountdown();
+    });
+    
+    // Enter key to submit phone number
+    document.getElementById('phone').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        sendCodeBtn.click();
+      }
+    });
+    
+    // Enter key to submit verification code
+    codeInputs.forEach(input => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          verifyCodeBtn.click();
+        }
+      });
+    });
+  </script>
+  <!-- Footer -->
+<footer class="footer footer-theme mt-8 bg-gray-100">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+
+    <div class="mt-10 grid gap-8 md:grid-cols-4">
+      <div class="space-y-3">
+        <a href="index.html" class="inline-flex items-center gap-2" aria-label="Coatify forside">
+          <img src="./Img/coatify-logo.svg" alt="Coatify" class="w-auto object-contain" style="height:var(--logo-h)" loading="lazy" decoding="async">
+        </a>
+        <p class="text-sm leading-6">
+          Coatify kobler bileiere med verifiserte installatører av keramisk coating.
+          Sammenlign, chat og forespør – trygt og enkelt.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-extrabold tracking-wide">Produkt</h4>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="index.html#installers">Finn installatør</a></li>
+          <li><a href="index.html#how">Slik fungerer det</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#book">Start bestilling</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-extrabold tracking-wide">Ressurser</h4>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#" aria-disabled="true">Blogg (kommer)</a></li>
+          <li><a href="#" aria-disabled="true">For installatører (kommer)</a></li>
+          <li><a href="#" aria-disabled="true">Merker &amp; kjemi (kommer)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-extrabold tracking-wide">Juridisk</h4>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#" aria-disabled="true">Vilkår</a></li>
+          <li><a href="#" aria-disabled="true">Personvern</a></li>
+          <li><a href="#" aria-disabled="true">Cookies</a></li>
+        </ul>
+
+        <div class="social mt-4 flex items-center gap-3">
+          <a href="#" aria-label="Instagram" class="p-2 rounded-lg hover:bg-gray-200 min-h-[44px] min-w-[44px] inline-flex items-center justify-center">
+            <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 0-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 1 0 0-10Zm6.5-.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 1 0 0-2.5Z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="p-2 rounded-lg hover:bg-gray-200 min-h-[44px] min-w-[44px] inline-flex items-center justify-center">
+            <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2h-3a5 5 0 0 0-5 5v3H6v4h3v8h4Z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="p-2 rounded-lg hover:bg-gray-200 min-h-[44px] min-w-[44px] inline-flex items-center justify-center">
+            <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.75H3.56V21h3.38V8.75ZM5.25 3a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM20.44 21h-3.36v-6.02c0-1.44-.03-3.29-2.01-3.29-2.02 0-2.33 1.57-2.33 3.19V21h-3.36V8.75h3.22v1.67h.05c.45-.86 1.55-1.77 3.19-1.77 3.41 0 4.04 2.25 4.04 5.17V21Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-gray-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <p>© <span id="year"></span> Coatify. Alle rettigheter forbeholdt.</p>
+      <nav class="flex items-center gap-6" aria-label="Bunnmeny">
+        <a href="index.html#how" class="min-h-[44px] inline-flex items-center">Slik fungerer det</a>
+        <a href="index.html#installers" class="min-h-[44px] inline-flex items-center">Finn installatør</a>
+        <a href="index.html#faq" class="min-h-[44px] inline-flex items-center">FAQ</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Footer styling (legg til i CSS) -->
+<style>
+  .footer-theme { --footer-text: #064e4f; }
+  .footer-theme,
+  .footer-theme p,
+  .footer-theme h4,
+  .footer-theme a,
+  .footer-theme li { color: var(--footer-text) !important; }
+
+  .footer-theme a:hover { color: #0d787c !important; }
+  .footer-theme a[aria-disabled="true"] {
+    pointer-events: none;
+    text-decoration: none;
+    opacity: 1 !important;
+  }
+
+  .footer-theme .social a { color: #0d787c !important; }
+  .footer-theme .social a:hover { color: #065b5e !important; }
+</style>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
